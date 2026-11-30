@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)} body{margin:0} img{max-width:100%}</style>
+<title>צ׳קליסט למורה חדש</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@700;800&display=swap">
+<style>
+/* Layout: one narrow phone-first column, numbered steps (a real order of action), tick boxes kept per viewer */
+:root {
+  --bg: #FFFDF9; --surface: #FFF7ED; --ink: #06103D; --muted: #3A4370;
+  --navy: #0D1C63; --accent: #2E42F0; --soft: #E8EAFE; --warn-bg: #FDE7D6; --warn: #B4450C; --line: #E6DFD3;
+  --hero-ink: #FFF7ED; --hero-accent: #8F9BFF;
+  --f-body: 'Heebo', Arial, sans-serif; --f-head: 'Rubik', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A1238; --surface: #121D52; --ink: #EEF0FA; --muted: #B7BEDD;
+  --navy: #EEF0FA; --accent: #8F9BFF; --soft: #1B2C7E; --warn-bg: #3A2412; --warn: #FFB27A; --line: #26347A;
+  --hero-ink: #FFF7ED; --hero-accent: #8F9BFF; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0A1238; --surface: #121D52; --ink: #EEF0FA; --muted: #B7BEDD;
+  --navy: #EEF0FA; --accent: #8F9BFF; --soft: #1B2C7E; --warn-bg: #3A2412; --warn: #FFB27A; --line: #26347A;
+  --hero-ink: #FFF7ED; --hero-accent: #8F9BFF; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { direction: rtl; text-align: right; max-width: 680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+.hero { background: #0D1C63; color: var(--hero-ink); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem); padding-bottom: 2rem; border-bottom: 6px solid #2E42F0; }
+.hero .inner { direction: rtl; text-align: right; max-width: 680px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { color: var(--hero-accent); font-weight: 700; font-size: 15px; letter-spacing: .02em; margin: 0 0 .4rem; }
+h1 { font-family: var(--f-head); font-weight: 800; font-size: clamp(30px, 7vw, 42px); line-height: 1.15; margin: 0 0 .6rem; text-wrap: balance; }
+.hero p.sub { margin: 0; color: #E4E7F7; }
+.progress { margin-top: 1.2rem; font-size: 15px; color: #E4E7F7; }
+.bar { height: 8px; background: rgba(255,255,255,.15); border-radius: 99px; overflow: hidden; margin-top: .4rem; }
+.bar span { display: block; height: 100%; width: 0; background: #8F9BFF; transition: width .3s; }
+.step { margin-top: 2rem; }
+.step-head { display: flex; gap: .75rem; align-items: center; }
+.num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--bg); font-family: var(--f-head); font-weight: 700; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+h2 { font-family: var(--f-head); font-weight: 700; font-size: 22px; color: var(--navy); margin: 0; text-wrap: balance; }
+.why { color: var(--muted); margin: .4rem 0 .6rem; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .5rem; }
+ul.checks label { display: flex; gap: .7rem; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .9rem; cursor: pointer; }
+ul.checks input { flex: none; width: 20px; height: 20px; margin-top: .2rem; accent-color: var(--accent); }
+ul.checks input:checked + span { color: var(--muted); text-decoration: line-through; }
+ul.checks input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.note { background: var(--soft); border-radius: 12px; padding: .8rem 1rem; margin-top: .7rem; font-size: 16px; }
+.warn { background: var(--warn-bg); color: var(--ink); }
+.warn b { color: var(--warn); }
+.orgs { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.orgs span { background: var(--soft); border-radius: 99px; padding: .25rem .8rem; font-size: 15px; font-weight: 500; }
+.orgs span.none { background: transparent; border: 2px dashed var(--accent); }
+a { color: var(--accent); }
+.links { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.links ul { padding-right: 1.2rem; margin: .4rem 0 0; }
+.foot { margin-top: 2rem; font-size: 14px; color: var(--muted); }
+button.reset { font: inherit; font-size: 14px; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="inner">
+  <p class="eyebrow">מורים מובילים שינוי · לסטודנטים להוראה</p>
+  <h1>נכנסים להוראה בעיניים פקוחות</h1>
+  <p class="sub">מה עושים בחודשים הראשונים, כדי לקבל את כל מה שמגיע לכם. סמנו מה כבר עשיתם.</p>
+  <div class="progress"><span id="count">0</span> מתוך <span id="total">0</span> בוצעו
+    <div class="bar"><span id="fill"></span></div></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="step">
+  <div class="step-head"><div class="num">1</div><h2>תיק עובד הוראה והשכלה</h2></div>
+  <p class="why">ההשכלה קובעת את דרגת השכר, והיא לא מתעדכנת לבד.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-file"><span>פתחתי תיק עובד הוראה בפורטל עובדי הוראה, ובדקתי שהסטטוס שלו תקין</span></label></li>
+    <li><label><input type="checkbox" id="c-degree"><span>הגשתי תעודת תואר וגיליון ציונים</span></label></li>
+    <li><label><input type="checkbox" id="c-teach-cert"><span>הגשתי תעודת הוראה (או אישור שאני בלימודים)</span></label></li>
+    <li><label><input type="checkbox" id="c-degree-check"><span>בדקתי שרמת ההשכלה באישור נתוני העסקה ובתלוש נכונה</span></label></li>
+  </ul>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">2</div><h2>ותק</h2></div>
+  <p class="why">כל שנה של הוראה שווה כסף לאורך כל הקריירה.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-vetek-docs"><span>אספתי אישורים על כל הוראה קודמת: בית ספר, גן, מילוי מקום, רשת או עירייה</span></label></li>
+    <li><label><input type="checkbox" id="c-vetek-keep"><span>אני שומר/ת תלושים ואישורי העסקה בתיקייה אחת</span></label></li>
+    <li><label><input type="checkbox" id="c-vetek-ask"><span>שאלתי אם ניסיון קודם שלי מוכר כוותק, במקום להניח</span></label></li>
+  </ul>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">3</div><h2>קרן השתלמות ופנסיה</h2></div>
+  <p class="why">מה שקורה „אוטומטית” לא תמיד הכי טוב לכם.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-hishtalmut"><span>פתחתי קרן השתלמות, וההפרשה מופיעה בתלוש</span></label></li>
+    <li><label><input type="checkbox" id="c-pension"><span>בחרתי קרן פנסיה בעצמי, ובדקתי דמי ניהול ומסלול</span></label></li>
+  </ul>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">4</div><h2>זכויות הורים</h2></div>
+  <p class="why">הזכות קיימת, אבל צריך לבקש אותה.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-parent"><span>הודעתי למזכירות ולמנהל על ילדים עד גיל 14, לפני בניית המערכת</span></label></li>
+    <li><label><input type="checkbox" id="c-parent-check"><span>בדקתי שקיצור שבוע העבודה נכנס למערכת השעות</span></label></li>
+  </ul>
+  <p class="note"><b>אמהות</b> לילד עד גיל 14: קיצור שבוע עבודה בלי הפחתה בשכר. <b>אבות</b> לילד עד גיל 14: קיצור שעות בפועל, כשבת הזוג עובדת לפחות 80% ולא מקבלת הטבה דומה. התנאים המדויקים שונים לפי ההסכם (אופק חדש / עוז לתמורה) והיקף המשרה. בודקים מול המזכירות.</p>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">5</div><h2>מערכת שעות</h2></div>
+  <p class="why">מי שמבקש מוקדם ובנימוס, בדרך כלל מקבל.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-tt-requests"><span>הגשתי בקשות ואילוצים בזמן (יום פנוי, שעות, צמצום חלונות)</span></label></li>
+    <li><label><input type="checkbox" id="c-tt-count"><span>ספרתי שעות פרונטליות, פרטניות ושהייה, והן מתאימות לאחוז המשרה</span></label></li>
+    <li><label><input type="checkbox" id="c-tt-roles"><span>תפקיד נוסף שלי (חינוך כיתה, ריכוז) מופיע גם בתלוש</span></label></li>
+  </ul>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">6</div><h2>פעם בשנה: שלושה מסמכים</h2></div>
+  <p class="why">רוב הטעויות נמצאות בפערים ביניהם.</p>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-docs"><span>השוויתי אישור נתוני העסקה, מערכת שעות ותלוש שכר</span></label></li>
+    <li><label><input type="checkbox" id="c-docs-fix"><span>מה שלא התאים, ביקשתי לתקן בכתב</span></label></li>
+  </ul>
+</section>
+
+<section class="step">
+  <div class="step-head"><div class="num">7</div><h2>ארגוני מורים: בחירה שלכם</h2></div>
+  <p class="why">לא חייבים להצטרף לאף ארגון, ומותר להצטרף לכל ארגון.</p>
+  <div class="orgs"><span>הסתדרות המורים</span><span>ארגון המורים</span><span>מורים מובילים שינוי</span><span>ההסתדרות הלאומית</span><span>כוח לעובדים</span><span class="none">אף ארגון</span></div>
+  <ul class="checks">
+    <li><label><input type="checkbox" id="c-union-know"><span>אני יודע/ת אם מנוכים לי דמי חבר או דמי טיפול, ולאיזה ארגון</span></label></li>
+    <li><label><input type="checkbox" id="c-union-choose"><span>בחרתי (או בחרתי לא להצטרף) מתוך ידיעה</span></label></li>
+  </ul>
+  <p class="note warn"><b>זכרו:</b> ההסכמים הקיבוציים חלים עליכם גם אם אינכם חברים באף ארגון. רוצים לשנות? מודיעים בכתב ובודקים בתלושים הבאים.</p>
+</section>
+
+<section class="links">
+  <h2>איפה בודקים</h2>
+  <ul>
+    <li>פורטל עובדי הוראה, באתר משרד החינוך: תיק עובד, השכלה, תלושים</li>
+    <li>מוקד השירות של משרד החינוך: ‎*6552‎</li>
+    <li><a href="https://meyda.education.gov.il/files/PortalOvdeyHoraa/POH/teachers-file-opening-guide.pdf" target="_blank" rel="noopener">מדריך לפתיחת תיק עובד הוראה (משרד החינוך)</a></li>
+    <li><a href="https://www.kolzchut.org.il/he/%D7%92%D7%A0%D7%A0%D7%95%D7%AA,_%D7%A1%D7%99%D7%99%D7%A2%D7%95%D7%AA_%D7%95%D7%A2%D7%95%D7%91%D7%93%D7%99_%D7%94%D7%95%D7%A8%D7%90%D7%94" target="_blank" rel="noopener">כל זכות: זכויות עובדי הוראה</a></li>
+    <li><a href="https://morimovilim.org" target="_blank" rel="noopener">מורים מובילים שינוי</a></li>
+  </ul>
+  <p class="foot">אף אחד לא ידאג לכם כמו שאתם תדאגו לעצמכם. זה בידיים שלכם. <br>הסימונים נשמרים רק בדפדפן שלכם. <button class="reset" id="reset" type="button">ניקוי סימונים</button></p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.checks input'));
+  var KEY = 'checklist-new-teacher-v1';
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function update() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('count').textContent = n;
+    document.getElementById('total').textContent = boxes.length;
+    document.getElementById('fill').style.width = (boxes.length ? (100 * n / boxes.length) : 0) + '%';
+  }
+  boxes.forEach(function (b) {
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      update();
+    });
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    update();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
